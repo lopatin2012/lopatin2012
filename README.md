@@ -12,7 +12,7 @@
 - **Отвечаю за продукт целиком:** от заказа кодов и входного контроля DataMatrix GS1 от типографий до печати, прослеживаемости партий и обмена с 1С:ERP.
 - **Держу экономику:** перевёл поддержку с интеграторов на собственную систему — расходы на техподдержку снизились на 96%.
 - **Выстроил процессы:** код-ревью, CI/CD, unit- и интеграционное тестирование, планёрки и ретроспективы; менторю инженеров.
-- **Продолжаю писать код:** Python (Django, DRF, FastAPI), PostgreSQL, Docker, Kotlin/Android, OpenCV. Интеграции с ПЛК Delta (LD), ТСД и промышленными принтерами (Zebra/TSC, ZPL).
+- **Продолжаю писать код:** Python (Django, DRF, FastAPI), C#/.NET (WinForms), TypeScript/React, Node.js, PostgreSQL/SQLite, Docker, Kotlin/Android, OpenCV. Интеграции с ПЛК Delta (LD), ТСД и промышленными принтерами (Zebra/TSC, VideoJet, ZPL).
 - **Использую агентное программирование:** OpenCode + LLM, правила под проект, разработка блоками и коммиты по задачам — до 4 проектов параллельно.
 
 ### Проекты
@@ -20,14 +20,20 @@
 **Рабочий контур**
 
 - **[PartyManagementSystem](https://github.com/lopatin2012/PartyManagementSystem)** — ядро экосистемы: управление жизненным циклом партий, генерация УИП, интеграция с True API / СУЗ «Честного Знака». Django, DRF, PostgreSQL.
-- **[PrintingMachine](https://github.com/lopatin2012/PrintingMachine)** — управление промышленной печатью: Zebra/TSC и ZPL, асинхронная очередь, контроль статусов принтеров, иерархия «цех → линия → принтер». FastAPI.
+- **[PrintingMachine](https://github.com/lopatin2012/PrintingMachine)** — управление промышленной печатью: Zebra/TSC и ZPL, GS1 DataMatrix и УИП, асинхронная очередь с восстановлением после рестарта, контроль статусов и параметров принтеров, иерархия «цех → линия → принтер», веб-интерфейс. FastAPI, PostgreSQL.
 - **[VerificatorDataMatrix](https://github.com/lopatin2012/VerificatorDataMatrix)** — верификатор качества печати по ISO/IEC 15415: грейдинг, heatmap дефектов, PDF-отчёты, web-интерфейс, fallback-локатор на нейросети.
 - **[signature_service](https://github.com/lopatin2012/signature_service)** — отказоустойчивый микросервис электронной подписи CAdES-BES на FastAPI: Windows (CAdESCOM) и Linux (КриптоПро CSP).
 - **[free_digital_marking](https://github.com/lopatin2012/free_digital_marking)** — открытая реализация работы с True API и СУЗ: жизненный цикл кодов, привязка к партиям, отчёты о нанесении.
 - **[CowMarks](https://github.com/lopatin2012/CowMarks)** — Android-приложение для ТСД: сбор и печать кодов, обмен с терминалом.
 
-**Инструменты и эксперименты**
+**Печать и оборудование**
 
+- **[LitePrinttingCodes](https://github.com/lopatin2012/LitePrinttingCodes)** — лёгкое Windows-приложение для печати GS1 DataMatrix на Zebra ZD421CN (ZPL) и TSC DA220 / других Windows-принтерах (USB/сеть): TXT → предпросмотр → печать, авто-выбор ZPL/драйвер, три языка интерфейса. C#/.NET 9, WinForms.
+- **[videojet-printer-technician](https://github.com/lopatin2012/videojet-printer-technician)** — обслуживание принтеров VideoJet (протокол ZBC2): резервное копирование, просмотр/редактирование параметров, сравнение конфигураций, восстановление по сети и через USB-архив, встроенный HTTP-сервис. C#/.NET Framework 4.8, WinForms.
+
+**Внутренние сервисы и инструменты**
+
+- **[ProjectShowcase](https://github.com/lopatin2012/ProjectShowcase)** — веб-витрина проектов отдела: плитки по направлениям и важности, дерево задач, команды и роли, календарь дедлайнов, комментарии с вложениями, уведомления и админка. React 19, TypeScript, Vite; Node.js 24 (`node:http`, `node:sqlite`), Docker/Caddy.
 - **[production-line-sim](https://github.com/lopatin2012/production-line-sim)** — симулятор производственного участка на чистом Python: виртуальная линия, принтеры Zebra/TSC (ZPL), HMI, шина событий. Позволяет тестировать интеграции без железа.
 - **[digital_help](https://github.com/lopatin2012/digital_help)** — помощник для Android-терминалов в работе с интегратором ОКТО.
 - **[ScannerData](https://github.com/lopatin2012/ScannerData)** — чтение данных с COM-порта: контроль кодов (годен или дубль).
@@ -41,7 +47,14 @@
 ![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
 ![DRF](https://img.shields.io/badge/Django_REST_Framework-A30000?logo=django&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?logo=dotnet&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-2088FF?logo=githubactions&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
